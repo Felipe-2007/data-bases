@@ -1,0 +1,54 @@
+
+
+create table departamento(dept_no char(3) primary key,
+d_nombre varchar(30),
+loc varchar(30)) 
+
+select * from departamento
+
+
+
+create table empleado(emp_no char(6) primary key,
+apellido varchar(30),
+oficio varchar (30),
+dir char(6),
+fecha_alt date,
+salario numeric(9,2),
+comision numeric(9,2),
+dept_no char(3),
+foreign key(dept_no)
+references departamento(dept_no)
+on delete cascade
+on update cascade) 
+select * from empleado 
+
+--mostrar apellido,oficio y numero de departamento de cada empleado--
+select apellido,oficio,dept_no from empleado 
+--mostrart el numero , el nombre y la localizacion de cada departamento--
+--select * from departamento una forma --
+--otra forma-- 
+select dept_no,d_nombre,loc from departamento
+--mostrar todos los datos de todos los empleados--
+select * from empleado
+--datos de los empleados ordenados por apellidos--
+select * from empleado order by salario desc
+--acs mostrar u ordenar cosas de manera ascendente-- 
+--ordenar los empleados por numero de departamento de forma desendente --
+--dentro de cada departamento ordenado por apellido ascendente--
+select * from empleado   order by  dept_no desc , apellido asc 
+--mostrar los datos de los empleados cuyo salario sea mayor que 2000--
+--mostrar los datos cuyo oficio sea analista--
+--seleccionar el apaellido y oficio de los empleados del departamento numero 20--
+select * from empleado where salario >2000 
+select * from empleado where oficio ILIKE 'ANALISTA' --ILIKEignora si algo es en mayuscula o en minuscula--
+select apellido, oficio from empleado where dept_no = '20'
+--mostrar todos los datos de los empleados ordenados por apellido--
+select * from empleado order by apellido asc
+--seleccionar los empleados cuyo oficio sean vendedor, mostrar los datos ordenados por apellido--
+select * from empleado where oficio ILIKE 'vendedor' order by apellido asc
+--mostrar los empleados cuyo departamento sea 20 y cuyo oficio sea empleado, ordenar el resultado por apellido--
+select * from empleado where dept_no = '20' and oficio ILIKE 'empleado' order by apellido asc
+--mostrar los empleados que tengan un salario mayor que 200 o que pertenezcan al departamento numero 20-- 
+select* from empleado where salario > 2000 or dept_no = '20'
+--ordenar los empleados  por oficio y dentro de oficio por nombre--
+select * from empleado   order by  oficio asc , apellido asc 
